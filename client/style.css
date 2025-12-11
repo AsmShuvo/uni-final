@@ -1,0 +1,74 @@
+/* ------------------ MESSAGE BOX ------------------ */
+#message-box {
+    display: none;          /* Hidden by default */
+    padding: 10px 15px;
+    margin: 10px 0;
+    font-weight: bold;
+    border-radius: 5px;
+    color: #fff;
+    background-color: #28a745;  /* Default green for success */
+    transition: all 0.3s ease;
+}
+
+/* Error message style */
+#message-box.error {
+    background-color: #dc3545;  /* Red for errors */
+}
+
+/* ------------------ FEED ------------------ */
+.feed-list .card {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border: none;
+    transition: transform 0.2s;
+}
+
+.feed-list .card:hover {
+    transform: translateY(-2px);
+}
+
+/* Feed content */
+.feed-list h5 {
+    margin-bottom: 5px;
+}
+
+.feed-list h6 {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.feed-list p {
+    margin-bottom: 10px;
+}
+
+/* Images inside feed posts */
+.feed-list img {
+    max-width: 100%;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/* ------------------ FORM & BUTTON SPACING ------------------ */
+#post-form button,
+#register-form button,
+#login-form button,
+#btn-search-users {
+    width: 100%;
+}
+
+/* ------------------ SEARCH CARD ------------------ */
+#search-users {
+    margin-bottom: 5px;
+}
+
+/* ------------------ LEFT COLUMN ------------------ */
+.col-md-4 {
+    transition: visibility 0.3s, opacity 0.3s;
+}
+
+/* Smooth show/hide animation */
+.col-md-4[style*="visibility: hidden"] {
+    opacity: 0;
+}
+.col-md-4[style*="visibility: visible"] {
+    opacity: 1;
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>UniConnect - Single Page Social</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">UniConnect</a>
+                <div class="d-flex">
+                    <button id="btn-login" class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+                    <button id="btn-register" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+                    <button id="btn-logout" class="btn btn-warning ms-2 d-none">Logout</button>
+                </div>
+            </div>
+        </nav>
+        <div id="global-feedback" class="position-fixed top-0 end-0 m-3" style="z-index:1050"></div>
+
+        <main class="container my-4">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Post Content</h5>
+                            <form id="post-form">
+                                <div class="mb-2">
+                                    <input type="text" id="post-title" class="form-control" placeholder="Title" required>
+                                </div>
+                                <div class="mb-2">
+                                    <textarea id="post-desc" class="form-control" rows="4" placeholder="Write something..." required></textarea>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Optional image</label>
+                                    <input id="post-image" type="file" accept="image/*" class="form-control">
+                                </div>
+                                <button class="btn btn-primary" type="submit">Post</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Search</h5>
+                            <div class="mb-2">
+                                <input id="search-users" class="form-control" placeholder="Search users to follow">
+                                <button id="btn-search-users" class="btn btn-sm btn-outline-primary mt-2">Search Users</button>
+                            </div>
+                            <div class="mb-2">
+                                <input id="search-contents" class="form-control" placeholder="Search contents">
+                                <button id="btn-search-contents" class="btn btn-sm btn-outline-primary mt-2">Search Contents</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4>Feed</h4>
+                        <button id="btn-refresh" class="btn btn-sm btn-secondary">Refresh</button>
+                    </div>
+                    <div id="feed" class="feed-list">
+                        <p class="text-muted">Your feed will appear here after you follow users.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Register Modal -->
+        <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Register</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="register-form">
+                            <div class="mb-2">
+                                <input id="reg-name" class="form-control" placeholder="Full name" required>
+                            </div>
+                            <div class="mb-2">
+                                <input id="reg-email" type="email" class="form-control" placeholder="Email" required>
+                            </div>
+                            <div class="mb-2">
+                                <input id="reg-university" class="form-control" placeholder="University" required>
+                            </div>
+                            <div class="mb-2">
+                                <input id="reg-id" class="form-control" placeholder="Student ID (e.g. M01028026)" required>
+                            </div>
+                            <div class="mb-2">
+                                <input id="reg-password" type="password" class="form-control" placeholder="Password" required>
+                            </div>
+                            <div class="mb-2">
+                                <input id="reg-confirm" type="password" class="form-control" placeholder="Confirm password" required>
+                            </div>
+                            <div id="reg-feedback" class="text-danger small"></div>
+                            <button class="btn btn-primary" type="submit">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Login</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="login-form">
+                            <div class="mb-2">
+                                <input id="login-email" type="email" class="form-control" placeholder="Email (optional)">
+                            </div>
+                            <div class="mb-2">
+                                <input id="login-id" class="form-control" placeholder="Student ID (optional)">
+                            </div>
+                            <div class="mb-2">
+                                <input id="login-password" type="password" class="form-control" placeholder="Password" required>
+                            </div>
+                            <div id="login-feedback" class="text-danger small"></div>
+                            <button class="btn btn-primary" type="submit">Login</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
